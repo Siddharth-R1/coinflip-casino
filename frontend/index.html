@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinFlip Casino 🎰</title>
+    <meta name="description"
+        content="A decentralized coin flip casino game on Ethereum. Get 1000 free tokens and start flipping!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-effects">
+        <div class="bg-gradient"></div>
+        <div class="sparkles" id="sparkles"></div>
+    </div>
+
+    <div id="registerScreen" class="screen register-screen">
+        <div class="register-card">
+            <div class="register-glow"></div>
+            <div class="coin-logo">🪙</div>
+            <h1>CoinFlip Casino</h1>
+            <p class="tagline">Flip. Win. Dominate.</p>
+
+            <div class="notice-box">
+                <span>🎮</span>
+                <div>
+                    <strong>Play Money Only!</strong>
+                    <p>This is NOT real money. You get <strong>1,000 free tokens</strong> to play with. Have fun!</p>
+                </div>
+            </div>
+
+            <div class="register-form">
+                <label for="playerName">Choose your name</label>
+                <input type="text" id="playerName" maxlength="20" placeholder="CryptoKing" required>
+                <button id="registerBtn" class="btn btn-register" disabled>
+                    <span class="btn-text">🎰 Enter the Casino</span>
+                    <span class="btn-loader hidden"></span>
+                </button>
+            </div>
+
+            <p class="connect-hint" id="connectHint">Connect your wallet to begin</p>
+            <button id="connectBtn" class="btn btn-connect">
+                <span class="btn-dot"></span>
+                Connect Wallet
+            </button>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen hidden">
+        <header class="top-bar">
+            <div class="top-left">
+                <span class="logo-mini">🪙</span>
+                <h2>CoinFlip Casino</h2>
+            </div>
+            <div class="top-right">
+                <div class="player-chip">
+                    <span id="playerNameDisplay" class="chip-name">Player</span>
+                    <span id="playerBalance" class="chip-balance">1,000</span>
+                    <span class="chip-unit">tokens</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-layout">
+            <div class="panel stats-panel">
+                <h3>📊 Your Stats</h3>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <span class="stat-num" id="statWins">0</span>
+                        <span class="stat-label">Wins</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="statLosses">0</span>
+                        <span class="stat-label">Losses</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="statStreak">0</span>
+                        <span class="stat-label">Streak 🔥</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="statBestStreak">0</span>
+                        <span class="stat-label">Best Streak</span>
+                    </div>
+                    <div class="stat-box wide">
+                        <span class="stat-num" id="statBiggestWin">0</span>
+                        <span class="stat-label">Biggest Win 💎</span>
+                    </div>
+                    <div class="stat-box wide">
+                        <span class="stat-num" id="statWagered">0</span>
+                        <span class="stat-label">Total Wagered</span>
+                    </div>
+                </div>
+
+                <div class="winrate-section">
+                    <div class="winrate-label">
+                        <span>Win Rate</span>
+                        <span id="winRatePercent">0%</span>
+                    </div>
+                    <div class="winrate-bar">
+                        <div class="winrate-fill" id="winRateFill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-center">
+                <div class="coin-container">
+                    <div class="coin" id="coin">
+                        <div class="coin-face coin-heads">H</div>
+                        <div class="coin-face coin-tails">T</div>
+                    </div>
+                </div>
+
+                <div id="resultDisplay" class="result-display hidden">
+                    <span id="resultIcon" class="result-icon">🎉</span>
+                    <span id="resultText" class="result-text">You won!</span>
+                    <span id="resultAmount" class="result-amount">+10 tokens</span>
+                </div>
+
+                <div class="bet-controls">
+                    <div class="choice-buttons">
+                        <button class="btn btn-choice heads active" id="chooseHeads" data-choice="heads">
+                            <span class="choice-icon">👑</span>
+                            <span>Heads</span>
+                        </button>
+                        <button class="btn btn-choice tails" id="chooseTails" data-choice="tails">
+                            <span class="choice-icon">🌙</span>
+                            <span>Tails</span>
+                        </button>
+                    </div>
+
+                    <div class="bet-amount-section">
+                        <label>Bet Amount</label>
+                        <div class="bet-input-row">
+                            <button class="bet-quick" data-amount="1">1</button>
+                            <button class="bet-quick" data-amount="10">10</button>
+                            <button class="bet-quick" data-amount="50">50</button>
+                            <button class="bet-quick" data-amount="100">100</button>
+                            <button class="bet-quick" data-amount="500">500</button>
+                            <button class="bet-quick" id="betAll">ALL</button>
+                        </div>
+                        <div class="bet-custom">
+                            <input type="number" id="betAmount" value="10" min="1" step="1">
+                            <span class="bet-unit">tokens</span>
+                        </div>
+                    </div>
+
+                    <button id="flipBtn" class="btn btn-flip">
+                        <span class="btn-text">🎲 FLIP!</span>
+                        <span class="btn-loader hidden"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel leaderboard-panel">
+                <h3>🏆 Leaderboard</h3>
+                <div id="leaderboard" class="leaderboard">
+                    <div class="empty-msg">Loading...</div>
+                </div>
+
+                <h3 class="mt-20">⚡ Recent Flips</h3>
+                <div id="recentFlips" class="recent-flips">
+                    <div class="empty-msg">No flips yet</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="global-bar">
+            <div class="global-stat">
+                <span class="global-label">Total Flips</span>
+                <span id="globalFlips" class="global-value">0</span>
+            </div>
+            <div class="global-stat">
+                <span class="global-label">Players</span>
+                <span id="globalPlayers" class="global-value">0</span>
+            </div>
+            <div class="global-stat">
+                <span class="global-label">Total Wagered</span>
+                <span id="globalWagered" class="global-value">0</span>
+            </div>
+            <div class="global-stat">
+                <span class="global-label">Network</span>
+                <span id="networkName" class="global-value">—</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">Nice!</span>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
